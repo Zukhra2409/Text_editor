@@ -1,3 +1,3 @@
-public interface EditorListener {
-    void onEvent(String type, String payload);
+public interface EditorEventObserver {
+    void update(String eventType, String message);
 }

@@ -1,4 +1,11 @@
-package PACKAGE_NAME;
+public class UnderlineStrategy implements TextFormatStrategy {
+    @Override
+    public String format(String text) {
+        return "__" + text + "__";
+    }
 
-public class UnderlineStrategy {
+    @Override
+    public String getName() {
+        return "Underline";
+    }
 }

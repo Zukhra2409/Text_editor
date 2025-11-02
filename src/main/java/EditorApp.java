@@ -1,6 +1,6 @@
 import java.util.Scanner;
 
-public class EditorDemo {
+public class EditorApp {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -15,13 +15,13 @@ public class EditorDemo {
 
         boolean running = true;
         while (running) {
-            System.out.println("\n- ВАШ ДОКУМЕНТ -");
+            System.out.println("\n- Ваш документ -");
             System.out.println("Текст: " + editor.getCurrentText());
             System.out.println("Формат: " + editor.getFormattedText());
 
             System.out.println("\nВыберите действие:");
             System.out.println("  1. Ввести/Заменить текст (EDIT)");
-            System.out.println("  2. Изменить стратегию форматирования (FORMAT)");
+            System.out.println("  2. Изменить формат (FORMAT)");
             System.out.println("  3. Сохранить документ (SAVE)");
             System.out.println("  4. Отменить последнее действие (UNDO)");
             System.out.println("  5. Выход (EXIT)");
@@ -36,7 +36,7 @@ public class EditorDemo {
                     editor.editText(newText);
                     break;
                 case "2":
-                    System.out.println("Выберите стратегию:");
+                    System.out.println("Выберите стиль текста:");
                     System.out.println("    B - Жирный (" + new BoldStrategy().getName() + ")");
                     System.out.println("    I - Курсив (" + new ItalicStrategy().getName() + ")");
                     System.out.println("    U - Подчеркнутый (" + new UnderlineStrategy().getName() + ")");
@@ -50,7 +50,7 @@ public class EditorDemo {
                     } else if (formatChoice.equals("U")) {
                         editor.setFormatStrategy(new UnderlineStrategy());
                     } else {
-                        System.out.println("Неверный выбор стратегии!");
+                        System.out.println("Нету такого варианта :( ");
                     }
                     break;
                 case "3":
@@ -63,10 +63,10 @@ public class EditorDemo {
                     running = false;
                     break;
                 default:
-                    System.out.println("Неизвестная команда!");
+                    System.out.println("Нету такой команды :( ");
             }
         }
-        System.out.println("\nВы завершил работу. До свидания.");
+        System.out.println("\nВы завершили работу. До свидания<3");
         scanner.close();
     }
 }
